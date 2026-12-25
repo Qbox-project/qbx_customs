@@ -3,7 +3,8 @@ local originalXenon
 local originalToggle
 local originalPearlescent, originalWheelColor
 local originalWindowTint
-local originalLabelIndex = 1
+local originalSmoke
+local originalLabelIndex
 local originalInterior
 local originalLivery = {}
 local config = require 'config.client'
@@ -151,13 +152,17 @@ end
 local function tyresmoke()
     ToggleVehicleMod(vehicle, 20, true)
     local r, g, b = GetVehicleTyreSmokeColor(vehicle)
+    originalSmoke = {r, g, b}
+    originalLabelIndex = nil
 
     local rgbValues = {}
     local smokeLabels = {}
     for i, v in ipairs(config.tyreSmoke) do
         smokeLabels[i] = v.label
         rgbValues[i] = {r = v.r, g = v.g, b = v.b}
-        if v.r == r and v.g == g and v.b == b then
+        -- Factory smoke is 255, 255, 255, one step off from White Smoke
+        local bothWhite = math.min(r, g, b, v.r, v.g, v.b) >= 254
+        if bothWhite or v.r == r and v.g == g and v.b == b then
             originalLabelIndex = i
         end
     end
@@ -175,8 +180,7 @@ local function tyresmoke()
             return originalLabelIndex == index, locale('menus.general.installed', config.tyreSmoke[index].label)
         end,
         restore = function()
-            local rgb = config.tyreSmoke[originalLabelIndex]
-            SetVehicleTyreSmokeColor(vehicle, rgb.r, rgb.g, rgb.b)
+            SetVehicleTyreSmokeColor(vehicle, table.unpack(originalSmoke))
         end,
         defaultIndex = originalLabelIndex,
     }
