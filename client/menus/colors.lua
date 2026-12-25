@@ -207,6 +207,7 @@ local function interior()
         values = interiorLabels,
         set = function(index)
             SetVehicleInteriorColor(vehicle, interiorIds[index])
+            return originalInterior == interiorIds[index], locale('menus.general.installed', interiorLabels[index])
         end,
         restore = function()
             SetVehicleInteriorColor(vehicle, originalInterior)
