@@ -83,7 +83,7 @@
             }
         },
         "general": {
-            "stock": "Stock",
+            "stock": "D'origine",
             "enabled": "Activé",
             "disabled": "Désactivé",
             "installed": "%s installé",
