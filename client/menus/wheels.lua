@@ -107,7 +107,12 @@ local function onSubmit(selected, scrollIndex)
     local option = menu.options[selected]
     local label = option.values[scrollIndex]
     option.set(option.id, scrollIndex)
-    local duplicate = option.id == originalWheelType and scrollIndex - 1 == originalMod
+    local duplicate
+    if option.id == 'rear' then
+        duplicate = scrollIndex - 1 == originalRearWheel
+    else
+        duplicate = option.id == originalWheelType and scrollIndex - 1 == originalMod
+    end
 
     if option.id == 6 then
         SetVehicleMod(vehicle, 24, originalRearWheel, originalCustomRearTires)
