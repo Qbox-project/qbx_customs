@@ -19,10 +19,8 @@ local function removeMoney(source, amount)
     local bankBalance = player.Functions.GetMoney('bank')
 
     if cashBalance >= amount then
-        player.Functions.RemoveMoney('cash', amount, locale('general.payReason'))
-        return true
-    elseif bankBalance >= amount then
-        player.Functions.RemoveMoney('bank', amount, locale('general.payReason'))
+        return player.Functions.RemoveMoney('cash', amount, locale('general.payReason'))
+    elseif bankBalance >= amount and player.Functions.RemoveMoney('bank', amount, locale('general.payReason')) then
         exports.qbx_core:Notify(source, locale('notifications.success.paid', amount), 'success')
         return true
     end
