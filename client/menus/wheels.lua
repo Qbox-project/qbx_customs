@@ -96,6 +96,7 @@ local menu = {
 local function onSubmit(selected, scrollIndex)
     local option = menu.options[selected]
     local label = option.values[scrollIndex]
+    option.set(option.id, scrollIndex)
     local duplicate = option.id == originalWheelType and scrollIndex - 1 == originalMod
 
     if option.id == 6 then
