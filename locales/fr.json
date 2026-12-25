@@ -2,7 +2,7 @@
     "notifications": {
         "success": {
             "repaired": "Véhicule réparé !",
-            "paid": "Vous avez payé %s depuis votre compte en banque"
+            "paid": "Vous avez payé $%s depuis votre compte en banque"
         },
         "error": {
             "money": "Vous n'avez pas assez d'argent !",
