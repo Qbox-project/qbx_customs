@@ -8,6 +8,9 @@
             "money": "お金が足りません！",
             "alreadyInstalled": "このモッドはすでにインストール済みです"
         },
+        "inform": {
+            "carNoPerformanceUpgrades": "この車両に利用できるパフォーマンスアップグレードはありません"
+        },
         "props": {
             "installTitle": "カスタム"
         }
