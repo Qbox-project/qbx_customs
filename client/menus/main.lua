@@ -132,8 +132,8 @@ lib.callback.register('qbx_customs:client:vehicleProps', function()
 end)
 
 exports('OpenMenu', function()
-    openedWithExports = true
     if not cache.vehicle or inMenu then return false end
+    openedWithExports = true
     vehicle = cache.vehicle
     SetVehicleModKit(vehicle, 0)
     menu.options = main()
@@ -145,8 +145,8 @@ exports('OpenMenu', function()
 end)
 
 return function()
-    openedWithExports = false
     if not cache.vehicle or inMenu then return end
+    openedWithExports = false
     vehicle = cache.vehicle
     SetVehicleModKit(vehicle, 0)
     menu.options = main()
