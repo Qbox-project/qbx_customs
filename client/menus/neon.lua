@@ -1,15 +1,18 @@
 local originalNeon = {}
+local originalColor
+local originalLabelIndex
 local lastIndex = 1
-local originalLabelIndex = 1
 local config = require 'config.client'
 local sharedConfig = require 'config.shared'
 
 local function neon()
     local options = {}
+    local hasNeon = false
 
     for i = 1, 4 do
         local enabled = IsVehicleNeonLightEnabled(vehicle, i - 1)
         originalNeon[i] = enabled
+        hasNeon = hasNeon or enabled
 
         options[i] = {
             label = locale('menus.neon.neon', config.neon[i].label, ''),
@@ -31,6 +34,7 @@ local function neon()
     end
 
     local r, g, b = GetVehicleNeonLightsColour(vehicle)
+    originalLabelIndex = nil
 
     local rgbValues = {}
     local neonLabels = {}
@@ -41,6 +45,13 @@ local function neon()
             originalLabelIndex = i
         end
     end
+
+    if not originalLabelIndex and not hasNeon then
+        originalLabelIndex = 1
+        r, g, b = rgbValues[1].r, rgbValues[1].g, rgbValues[1].b
+    end
+
+    originalColor = {r, g, b}
 
     options[5] = {
         label = locale('menus.neon.color'),
@@ -53,8 +64,7 @@ local function neon()
             return originalLabelIndex == index, locale('menus.neon.installed', config.neonColors[index].label)
         end,
         restore = function()
-            local rgb = config.neonColors[originalLabelIndex]
-            SetVehicleNeonLightsColour(vehicle, rgb.r, rgb.g, rgb.b)
+            SetVehicleNeonLightsColour(vehicle, table.unpack(originalColor))
         end,
         defaultIndex = originalLabelIndex,
     }
