@@ -50,8 +50,17 @@ local menu = {
     options = {},
 }
 
+local function setPaint(id)
+    if primaryPaint then
+        SetVehicleColours(vehicle, id, originalPaint.secondary)
+    else
+        SetVehicleColours(vehicle, originalPaint.primary, id)
+    end
+end
+
 local function onSubmit(selected, scrollIndex)
     local option = menu.options[selected]
+    setPaint(option.ids[scrollIndex])
     local duplicate = option.ids[scrollIndex] == originalPaint[primaryPaint and 'primary' or 'secondary']
 
     local success = InstallMod(duplicate, 'colors', {
@@ -77,12 +86,7 @@ end
 
 menu.onSideScroll = function(selected, scrollIndex)
     PlaySoundFrontend(-1, 'NAV_UP_DOWN', 'HUD_FRONTEND_DEFAULT_SOUNDSET', true)
-    local option = menu.options[selected]
-    if primaryPaint then
-        SetVehicleColours(vehicle, option.ids[scrollIndex], originalPaint.secondary)
-    else
-        SetVehicleColours(vehicle, originalPaint.primary, option.ids[scrollIndex])
-    end
+    setPaint(menu.options[selected].ids[scrollIndex])
 end
 
 ---@param primary boolean
