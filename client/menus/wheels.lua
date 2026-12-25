@@ -37,6 +37,9 @@ end
 
 local function wheels()
     local options = {}
+    local class = GetVehicleClass(vehicle)
+    -- The only type of these classes stays even if the game refuses it, an empty menu can't be opened
+    local hasOneType = class == VehicleClass.Motorcycles or class == VehicleClass.OpenWheels
 
     originalWheelType = GetVehicleWheelType(vehicle)
     originalMod = GetVehicleMod(vehicle, 23)
@@ -47,6 +50,10 @@ local function wheels()
     for _, category in ipairs(config.wheels) do
         if not isWheelTypeAllowed(category.id) then goto continue end
         SetVehicleWheelType(vehicle, category.id)
+        local fittedType = GetVehicleWheelType(vehicle)
+        -- The game refuses types the vehicle can't have, such as motorcycle wheels on a car
+        if not hasOneType and fittedType ~= category.id then goto continue end
+
         local modCount = GetNumVehicleMods(vehicle, 23)
         local labels = {}
         for j = 1, modCount do
@@ -54,7 +61,7 @@ local function wheels()
         end
 
         options[#options + 1] = {
-            id = category.id,
+            id = fittedType,
             label = category.label,
             description = ('%s%s'):format(config.currency, sharedConfig.prices['cosmetic']),
             values = labels,
@@ -63,10 +70,10 @@ local function wheels()
                 SetVehicleWheelType(vehicle, wheelType)
                 SetVehicleMod(vehicle, 23, index - 1, false)
             end,
-            defaultIndex = originalWheelType == category.id and originalMod + 1 or 1
+            defaultIndex = originalWheelType == fittedType and originalMod + 1 or 1
         }
 
-        if GetVehicleClass(vehicle) == VehicleClass.Motorcycles then
+        if class == VehicleClass.Motorcycles then
             options[#options + 1] = {
                 id = 'rear',
                 label = locale('menus.wheels.bikeRear'),
