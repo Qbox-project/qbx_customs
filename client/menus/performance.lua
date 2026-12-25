@@ -49,7 +49,7 @@ local function performance()
             defaultIndex = currentMod + 2,
             set = function(index)
                 SetVehicleMod(vehicle, mod.id, index - 2, false)
-                return currentMod == index - 2, ('%s installed'):format(modLabels[index])
+                return originalMods[mod.id] == index - 2, ('%s installed'):format(modLabels[index])
             end,
             restore = function()
                 SetVehicleMod(vehicle, mod.id, originalMods[mod.id], false)
