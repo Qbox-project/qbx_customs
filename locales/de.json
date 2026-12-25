@@ -64,8 +64,8 @@
             "installed": "%s %s installiert"
         },
         "options": {
-            "interior": "Interior",
-            "livery": "Livery",
+            "interior": "Innenraum",
+            "livery": "Folierung",
             "pearlescent": "Perlmuttglanz",
             "plateIndex": {
                 "title": "Kennzeichen",
