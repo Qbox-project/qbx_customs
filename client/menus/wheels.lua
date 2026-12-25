@@ -1,6 +1,7 @@
 local originalWheelType
 local originalMod
 local originalRearWheel
+local originalCustomTires, originalCustomRearTires
 local lastIndex = 1
 local WheelType = require('client.enums.WheelType')
 local VehicleClass = require('client.enums.VehicleClass')
@@ -28,11 +29,20 @@ local function isWheelTypeAllowed(wheelType)
     return true
 end
 
+local function restoreWheels()
+    SetVehicleWheelType(vehicle, originalWheelType)
+    SetVehicleMod(vehicle, 23, originalMod, originalCustomTires)
+    SetVehicleMod(vehicle, 24, originalRearWheel, originalCustomRearTires)
+end
+
 local function wheels()
     local options = {}
 
     originalWheelType = GetVehicleWheelType(vehicle)
     originalMod = GetVehicleMod(vehicle, 23)
+    originalRearWheel = GetVehicleMod(vehicle, 24)
+    originalCustomTires = GetVehicleModVariation(vehicle, 23)
+    originalCustomRearTires = GetVehicleModVariation(vehicle, 24)
 
     for _, category in ipairs(config.wheels) do
         if not isWheelTypeAllowed(category.id) then goto continue end
@@ -57,7 +67,6 @@ local function wheels()
         }
 
         if GetVehicleClass(vehicle) == VehicleClass.Motorcycles then
-            originalRearWheel = GetVehicleMod(vehicle, 24)
             options[#options + 1] = {
                 id = 'rear',
                 label = locale('menus.wheels.bikeRear'),
@@ -74,7 +83,8 @@ local function wheels()
         ::continue::
     end
 
-    SetVehicleWheelType(vehicle, originalWheelType)
+    -- Switching to a type with fewer wheels resets the wheel number
+    restoreWheels()
 
     table.sort(options, function(a, b)
         if a.id == 'rear' then return false end
@@ -100,20 +110,16 @@ local function onSubmit(selected, scrollIndex)
     local duplicate = option.id == originalWheelType and scrollIndex - 1 == originalMod
 
     if option.id == 6 then
-        SetVehicleMod(vehicle, 24, originalRearWheel, false)
+        SetVehicleMod(vehicle, 24, originalRearWheel, originalCustomRearTires)
     elseif option.id == 'rear' then
-        SetVehicleMod(vehicle, 23, originalMod, false)
+        SetVehicleMod(vehicle, 23, originalMod, originalCustomTires)
     end
 
     local success = InstallMod(duplicate, 'cosmetic', {
         description = locale('menus.wheels.installed', option.label, label),
     })
 
-    if not success then
-        SetVehicleWheelType(vehicle, originalWheelType)
-        SetVehicleMod(vehicle, 23, originalMod, false)
-        SetVehicleMod(vehicle, 24, originalRearWheel, false)
-    end
+    if not success then restoreWheels() end
 
     lib.setMenuOptions(menu.id, wheels())
     lib.showMenu(menu.id, lastIndex)
@@ -131,9 +137,7 @@ menu.onSelected = function(selected)
 end
 
 menu.onClose = function()
-    SetVehicleWheelType(vehicle, originalWheelType)
-    SetVehicleMod(vehicle, 23, originalMod, false)
-    SetVehicleMod(vehicle, 24, originalRearWheel, false)
+    restoreWheels()
     lib.showMenu('customs-parts', partsLastIndex)
 end
 
