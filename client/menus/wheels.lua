@@ -73,7 +73,8 @@ local function wheels()
             defaultIndex = originalWheelType == fittedType and originalMod + 1 or 1
         }
 
-        if class == VehicleClass.Motorcycles then
+        -- Three-wheelers such as the Chimera are in this class too, but have no rear wheel of their own
+        if class == VehicleClass.Motorcycles and IsThisModelABike(GetEntityModel(vehicle)) then
             options[#options + 1] = {
                 id = 'rear',
                 label = locale('menus.wheels.bikeRear'),
