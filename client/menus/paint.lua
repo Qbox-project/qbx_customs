@@ -19,7 +19,7 @@ local function paintMods()
         for i, paint in ipairs(values) do
             labels[i] = paint.label
             ids[i] = paint.id
-            if paint.id == primary then
+            if paint.id == (primaryPaint and primary or secondary) then
                 selectedIndex = i
             end
         end
