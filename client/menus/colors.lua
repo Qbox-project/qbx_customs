@@ -28,11 +28,11 @@ local function xenon()
         set = function(index)
             if index == 1 then
                 ToggleVehicleMod(vehicle, 22, false)
-                return 'Disabled'
+                return not originalToggle, locale('menus.general.disabled')
             end
             ToggleVehicleMod(vehicle, 22, true)
             SetVehicleXenonLightsColor(vehicle, index - 3)
-            return originalXenon == index - 3,locale('menus.options.xenon.installed', xenonLabels[index])
+            return originalToggle and originalXenon == index - 3, locale('menus.options.xenon.installed', xenonLabels[index])
         end,
         restore = function()
             ToggleVehicleMod(vehicle, 22, originalToggle)
