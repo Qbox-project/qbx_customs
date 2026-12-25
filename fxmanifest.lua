@@ -8,11 +8,13 @@ version '0.1.1'
 
 ox_lib 'locale'
 
-shared_script '@ox_lib/init.lua'
+shared_scripts {
+    '@ox_lib/init.lua',
+    '@qbx_core/modules/lib.lua',
+}
 
 client_scripts {
     '@qbx_core/modules/playerdata.lua',
-    '@qbx_core/modules/lib.lua',
     'client/utils.lua',
     'client/menus/main.lua',
     'client/zones.lua',
