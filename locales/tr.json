@@ -8,6 +8,9 @@
       "money": "Yeterli paran yok!",
       "alreadyInstalled": "Bu mod zaten yüklü"
     },
+    "inform": {
+      "carNoPerformanceUpgrades": "Bu araç için performans yükseltmesi mevcut değil"
+    },
     "props": {
       "installTitle": "Özel Modlar"
     }

@@ -8,6 +8,9 @@
             "money": "Vous n'avez pas assez d'argent !",
             "alreadyInstalled": "Vous avez déjà installé cette modification"
         },
+        "inform": {
+            "carNoPerformanceUpgrades": "Aucune amélioration de performance n'est disponible pour ce véhicule"
+        },
         "props": {
             "installTitle": "Customs"
         }

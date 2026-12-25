@@ -8,6 +8,9 @@
             "money": "Du hast nicht genug Geld!",
             "alreadyInstalled": "Du hast dieses Mod bereits installiert"
         },
+        "inform": {
+            "carNoPerformanceUpgrades": "Für dieses Fahrzeug sind keine Performance-Upgrades verfügbar"
+        },
         "props": {
             "installTitle": "Werkstatt"
         }
