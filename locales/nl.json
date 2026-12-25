@@ -2,7 +2,7 @@
     "notifications": {
         "success": {
             "repaired": "Voertuig gerepareerd!",
-            "paid": "U heeft $%sbetaald vanaf uw bankrekening"
+            "paid": "U heeft $%s betaald vanaf uw bankrekening"
         },
         "error": {
             "money": "Je hebt niet genoeg geld!",
@@ -41,9 +41,9 @@
         },
         "neon": {
             "title": "Neon",
-            "neon": "Neon%s%s",
+            "neon": "Neon %s%s",
             "color": "Neonkleur",
-            "installed": "%sneon geïnstalleerd"
+            "installed": "%s neon geïnstalleerd"
         },
         "paint": {
             "title": "Cosmetica - Kleuren",
@@ -61,7 +61,7 @@
         "wheels": {
             "title": "Wielen",
             "bikeRear": "Achterwiel van de motor",
-            "installed": "%s%sgeïnstalleerd"
+            "installed": "%s %s geïnstalleerd"
         },
         "options": {
             "interior": "Interieur",
@@ -79,15 +79,15 @@
             },
             "xenon": {
                 "title": "Xenon",
-                "installed": "%sxenon geïnstalleerd"
+                "installed": "%s xenon geïnstalleerd"
             }
         },
         "general": {
             "stock": "Standaard",
             "enabled": "Ingeschakeld",
             "disabled": "Uitgeschakeld",
-            "installed": "%sgeïnstalleerd",
-            "applied": "%stoegepast"
+            "installed": "%s geïnstalleerd",
+            "applied": "%s toegepast"
         }
     },
     "general": {
