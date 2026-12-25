@@ -96,6 +96,8 @@ RegisterNetEvent('qbx_customs:server:saveVehicleProps', function()
     local ownedPlate = getOwnedPlate(vehicle)
     if ownedPlate then
         vehicleProps.model = GetEntityModel(vehicle)
+        -- Applied before the plate on spawn, so another type would make every spawn of the vehicle fail
+        if type(vehicleProps.extras) ~= 'table' then vehicleProps.extras = nil end
         MySQL.update.await('UPDATE player_vehicles SET mods = ? WHERE plate = ?', {json.encode(vehicleProps), ownedPlate})
     end
 end)
